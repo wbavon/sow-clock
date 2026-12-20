@@ -1,0 +1,48 @@
+# Submission status — Sow Clock (Cognizant Open Agentic Web Challenge)
+
+_Updated 2026-12-21 ~03:20 CST. Deadline: 2027-01-12 00:00 CST (2027-01-11 16:00 UTC)._
+
+## Done
+
+- Live site: https://wbavon.github.io/sow-clock/ (GitHub Pages, HTTPS, CORS on the JSON files)
+- Repo: https://github.com/wbavon/sow-clock (public, MIT-style example runtime licence)
+- Agent network: https://wbavon.github.io/sow-clock/sow_clock.network.json
+- Manifest: https://wbavon.github.io/sow-clock/agent-manifest.json
+- Stage 1 conformance check against the live URL: **PASS** (scripted model)
+- Node test suite: 11 tests, 11 pass (`node --test "tests/*.test.mjs"`)
+- Real model check: the assistant answers correctly through a TokenHub BYOK key
+  (DeepSeek-V4.1-Flash); screenshot-assistant.png is that real answer.
+- Screenshots: screenshot-frost-dates.png, screenshot-plan.png, screenshot-assistant.png,
+  screenshot-full.png
+- Screencast: media/sow-clock-demo.mp4 — 62 s of real browser capture, captions only,
+  **no spoken narration** (cannot be the final demo video: rules require the entrant to
+  explain the project, not AI generated).
+- Official list PR: https://github.com/cognizant-ai-labs/agentic-web/pull/304 (OPEN, MERGEABLE)
+- Devpost copy: devpost-submission.md
+- Video script to read aloud: devpost-video-script.md
+
+## Blocked — needs the human
+
+1. **Screen is locked.** macOS reports `CGSSessionScreenIsLocked=Yes` since about 02:24.
+   CUA returns SESSION_LOCKED and the keychain is unavailable, so Chrome restarted without
+   the Devpost login cookies and its Cloudflare challenge cannot be passed. Every browser
+   tab is `document.visibilityState = hidden`.
+2. After unlock: sign in to Devpost (wangyunbo), open
+   https://devpost.com/submit-to/32026-open-agentic-web-challenge/manage/submissions ,
+   Start project → fill the draft fields → upload screenshots → paste the YouTube link →
+   Submit.
+3. **Record the narration.** Read devpost-video-script.md (~1 min 50 s) over the live
+   site or cut it over media/sow-clock-demo.mp4. The entrant's own voice is required and
+   the rules say "not AI generated". Upload to YouTube as public, copy the link.
+   The screencast is silent; add the voice track and re-export or just screen-record the
+   second pass. Below 2 minutes.
+
+## Devpost form quick copy
+
+- Project name: Sow Clock — Plant by your last frost
+- Tagline: Tell it where you garden. It reads ten years of real daily minimum temperatures
+  and turns the last frost into dates for 19 crops — and the assistant can edit your plan.
+- Live site: https://wbavon.github.io/sow-clock/
+- Repo: https://github.com/wbavon/sow-clock
+- Plain English description: the "How it is grounded" … "Built With" sections of
+  devpost-submission.md.
