@@ -318,10 +318,15 @@ export class AssistantMount {
     }
     const input = document.querySelector("#ns-input");
     if (input) input.setAttribute("aria-label", "Message the Sow Clock assistant");
-    const dev = document.querySelector(".ns-dev");
-    if (dev && dev.tagName === "ASIDE") {
-      dev.setAttribute("role", "region");
-      dev.setAttribute("aria-label", "Execution log and agent graph");
+    for (const [selector, label] of [
+      [".ns-dev", "Execution log and agent graph"],
+      [".ns-agents", "Agents working for you"],
+    ]) {
+      const landmark = document.querySelector(selector);
+      if (landmark && landmark.tagName === "ASIDE") {
+        landmark.setAttribute("role", "region");
+        landmark.setAttribute("aria-label", label);
+      }
     }
     const fixTables = () => {
       for (const table of document.querySelectorAll("#ns-msgs table")) {
