@@ -204,6 +204,22 @@ test("network validates and the manifest is closed and grounded", async () => {
   assert.ok(!JSON.stringify(loaded.config).includes("demo_mode"));
 });
 
+test("the network has a second agent that answers frost and crop-date questions", async () => {
+  const loaded = await load();
+  const agents = loaded.config.tools.filter((t) => t.function).map((t) => t.name);
+  assert.deepEqual(agents, ["sow_clock_assistant", "planting_advisor"]);
+  const front = loaded.network.getAgentSpec("sow_clock_assistant");
+  const specialist = loaded.network.getAgentSpec("planting_advisor");
+  assert.ok(front.tools.includes("planting_advisor"), "the front agent can hand off to the specialist");
+  assert.ok(front.instructions.includes("planting_advisor"));
+  assert.deepEqual(specialist.tools, ["website_get_site_state"]);
+  assert.ok(specialist.instructions.includes("website_get_site_state"));
+  assert.ok(specialist.instructions.includes("Never invent dates"));
+  // The specialist cannot change the plan, and no tool is a duplicate.
+  assert.ok(!specialist.tools.some((t) => /add_crop|remove_crop|clear_plan|search_places|choose_place/.test(t)));
+  assert.equal(new Set(agents).size, 2);
+});
+
 test("the page state action reports the catalog and an empty plan by default", async () => {
   resetPage();
   const actions = await registry();
