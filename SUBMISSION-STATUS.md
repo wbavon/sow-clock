@@ -9,11 +9,15 @@ _Updated 2026-12-21 ~03:20 CST. Deadline: 2027-01-12 00:00 CST (2027-01-11 16:00
 - Agent network: https://wbavon.github.io/sow-clock/sow_clock.network.json
 - Manifest: https://wbavon.github.io/sow-clock/agent-manifest.json
 - Stage 1 conformance check against the live URL: **PASS** (scripted model)
+- Network: **two agents** — `sow_clock_assistant` (front) and `planting_advisor`
+  (specialist for frost dates and crop dates; reads the page state itself). Verified live:
+  the execution log shows `AGENT planting_advisor` after the front agent's hand-off.
+  Screenshot: screenshot-assistant-two-agents.png
 - Node test suite: 11 tests, 11 pass (`node --test "tests/*.test.mjs"`)
 - Real model check: the assistant answers correctly through a TokenHub BYOK key
   (DeepSeek-V4.1-Flash); screenshot-assistant.png is that real answer.
 - Screenshots: screenshot-frost-dates.png, screenshot-plan.png, screenshot-assistant.png,
-  screenshot-full.png
+  screenshot-assistant-two-agents.png, screenshot-full.png
 - Screencast: media/sow-clock-demo.mp4 — 62 s of real browser capture, captions only,
   **no spoken narration** (cannot be the final demo video: rules require the entrant to
   explain the project, not AI generated).
