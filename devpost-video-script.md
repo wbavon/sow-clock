@@ -16,11 +16,12 @@ must explain the project in their own voice. Keep it under 2:00.
            median: start indoors January 29 to February 12, plant out April 2 to 9,
            harvest from June 1. I add a carrot, direct sow March 12 to 19. The plan is
            mine — I can remove a crop.
-1:15–1:32  Now the assistant. I paste my own model key in the settings and ask it to add
-           a crop and read the frost dates. It answers from the page's own site actions:
-           the assistant and the page share one state. Nothing is invented.
+1:15–1:32  Now the assistant. I paste my own model key in the settings and ask it a
+           question. The front agent hands the frost-date question to a second agent,
+           planting_advisor, which reads the page's own site state and answers from the
+           same dates the page shows. Nothing is invented.
 1:32–1:50  The whole site is static HTML and JavaScript, with no server and no key of
-           its own. It implements the Open Agentic Web manifest and network, seven site
-           actions, a read-only action bridge other sites can call, and a confirmation
+           its own. It implements the Open Agentic Web manifest and a two-agent network, seven
+           site actions, a read-only action bridge other sites can call, and a confirmation
            dialog before clearing the plan. The official Stage 1 conformance check passes.
 1:50–1:58  Sow Clock is on GitHub Pages and open source. Thanks!
