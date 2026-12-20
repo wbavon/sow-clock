@@ -7,7 +7,7 @@
 
 import {
   CROPS, cropCatalog, findCrop, analyseFrost, scheduleFor, isoDate, addDays, parseIsoDate,
-  monthDayText,
+  monthDayText, dateInYear,
 } from "./garden.js";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -321,6 +321,20 @@ export class App {
   }
 
   /**
+   * The year whose planting calendar is still ahead: this year while its median last
+   * frost is still to come, otherwise next year. On 21 December 2026 a Beijing gardener
+   * sees the 2027 season.
+   */
+  seasonYear() {
+    const now = App.now();
+    const year = now.getFullYear();
+    if (!this.analysis || !this.analysis.lastFrost.median) return year;
+    const base = dateInYear(year, this.analysis.lastFrost.median.month, this.analysis.lastFrost.median.day);
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return base >= today ? year : year + 1;
+  }
+
+  /**
    * The whole page state for the assistant: the crop catalog, the chosen place, the
    * frost summary (no raw weather series), the plan with dates and the to-do list.
    */
@@ -329,7 +343,7 @@ export class App {
     const plan = [];
     for (const entry of this.plan) {
       const crop = findCrop(entry.cropId);
-      const schedule = this.analysis ? scheduleFor(crop, this.analysis.lastFrost, App.now().getFullYear()).steps : null;
+      const schedule = this.analysis ? scheduleFor(crop, this.analysis.lastFrost, this.seasonYear()).steps : null;
       plan.push({ ...entry, name: crop.name, schedule: schedule });
     }
     return {
@@ -345,6 +359,7 @@ export class App {
         frostFreeDays: this.analysis.frostFreeDays,
         rows: this.analysis.rows,
       } : null,
+      seasonYear: this.seasonYear(),
       plan: plan,
       todo: this.todoList(),
       pageFacts: {
@@ -396,7 +411,7 @@ export class App {
     if (!list) return;
     if (empty) empty.hidden = this.plan.length > 0;
     const nodes = [];
-    const year = App.now().getFullYear();
+    const year = this.seasonYear();
     for (const entry of this.plan) {
       const crop = findCrop(entry.cropId);
       const li = element("li", undefined, "plan-item");
@@ -437,7 +452,7 @@ export class App {
     const now = App.now();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const horizon = addDays(today, 14);
-    const year = now.getFullYear();
+    const year = this.seasonYear();
     const rows = [];
     for (const entry of this.plan) {
       const crop = findCrop(entry.cropId);
