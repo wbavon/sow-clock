@@ -20,8 +20,8 @@ _Updated 2026-12-21 ~03:20 CST. Deadline: 2027-01-12 00:00 CST (2027-01-11 16:00
   (DeepSeek-V4.1-Flash); screenshot-assistant.png is that real answer.
 - Screenshots: screenshot-frost-dates.png, screenshot-plan.png, screenshot-assistant.png,
   screenshot-assistant-two-agents.png, screenshot-full.png
-- Screencast: media/sow-clock-demo.mp4 — 62 s of real browser capture, captions only,
-  **no spoken narration** (cannot be the final demo video: rules require the entrant to
+- Screencast: media/sow-clock-demo.mp4 — 72 s of real browser capture on the two-agent
+  build, captions only, **no spoken narration** (cannot be the final demo video: rules require the entrant to
   explain the project, not AI generated).
 - Official list PR: https://github.com/cognizant-ai-labs/agentic-web/pull/304 (OPEN, MERGEABLE)
 - Devpost copy: devpost-submission.md
