@@ -37,8 +37,10 @@ pepper, basil, cucumber, corn, lettuce, carrot, pea, kale, and more): start indo
 plant out, direct sow, harvest from. You can add a crop with variety and bed, see the
 steps that fall in the next two weeks, and remove crops.
 
-The page is an Open Agentic Web site (MVP Profile 0.3): one front agent
-`sow_clock_assistant`, seven site actions offered as `website_*` tools
+The page is an Open Agentic Web site (MVP Profile 0.3): a two-agent network. The front
+agent `sow_clock_assistant` talks to the visitor and edits the plan; for frost dates and
+crop dates it hands off to `planting_advisor`, which reads the page state and answers
+from the same steps the page shows. Seven site actions offered as `website_*` tools
 (`get_site_state`, `get_crop_catalog`, `search_places`, `choose_place`, `add_crop`,
 `remove_crop`, `clear_plan`), and an action bridge sharing the read-only crop catalog
 with any site. `clear_plan` is marked irreversible, so the browser opens a confirmation

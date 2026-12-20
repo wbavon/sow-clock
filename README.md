@@ -36,12 +36,16 @@ default Otari router in the manifest).
 - [Frost dates](screenshot-frost-dates.png)
 - [Planting plan](screenshot-plan.png)
 - [Assistant with a real model answer](screenshot-assistant.png)
+- [Two agents with the execution log: front agent → planting_advisor → site state](screenshot-assistant-two-agents.png)
 - [Whole page](screenshot-full.png)
 - [Demo screencast (72 s, captions only, no narration)](media/sow-clock-demo.mp4)
 
 ## The network
 
-One front agent, `sow_clock_assistant`, with seven local site actions:
+Two agents. The front agent `sow_clock_assistant` takes the conversation, searches for
+places and edits the plan. It hands frost-date and planting-date questions to the second
+agent, `planting_advisor`, which reads the page state and answers from the same schedule
+dates the page shows. Both share seven local site actions:
 
 | Action | Effect | What it does |
 | --- | --- | --- |
