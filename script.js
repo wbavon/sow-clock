@@ -182,7 +182,7 @@ export class App {
       const button = element("button", "Use this place", "secondary");
       button.type = "button";
       button.setAttribute("aria-label", `Use ${item.name}, ${meta}`);
-      button.addEventListener("click", () => { this.choosePlace(item); });
+      button.addEventListener("click", () => { this.loadPlace(item); });
       li.append(label, button);
       nodes.push(li);
     }
