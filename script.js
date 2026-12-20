@@ -467,7 +467,12 @@ export class App {
     const empty = document.querySelector("#todo-empty");
     if (!list) return;
     const rows = this.todoList();
-    if (empty) empty.hidden = rows.length > 0;
+    if (empty) {
+      empty.hidden = rows.length > 0;
+      if (!this.analysis) empty.textContent = "Choose a place to see what to do now and soon.";
+      else if (!this.plan.length) empty.textContent = "Add a crop above to see what to do now and soon.";
+      else empty.textContent = "No planting step is due in the next two weeks. Look at a crop's dates above.";
+    }
     const nodes = [];
     for (const row of rows) {
       const li = element("li");
