@@ -346,3 +346,19 @@ test("the confirmation dialog for clear_plan names the crops being cleared", () 
   const refused = AssistantMount.reviewDetails("clear_plan", {});
   assert.ok(refused.refusal, "clearing an empty plan should be refused");
 });
+
+test("the action bridge shares only the public crop catalog, with every site allowed", async () => {
+  const bridgeMod = await import("../bridge/bridge-actions.js");
+  const entries = [];
+  await bridgeMod.registerActions({ register: (def) => entries.push(def) });
+  assert.equal(entries.length, 1);
+  const shared = entries[0];
+  assert.equal(shared.name, "get_crop_catalog");
+  assert.equal(shared.effect, "read");
+  assert.equal(shared.availability, "bridge");
+  assert.deepEqual(shared.callerOrigins, ["*"]);
+  const value = shared.execute({});
+  assert.equal(value.catalog.length, 19);
+  assert.ok(!JSON.stringify(value).includes("analysis"));
+  assert.ok(!JSON.stringify(value).includes("plan"));
+});
