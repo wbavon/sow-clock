@@ -13,7 +13,9 @@ _Updated 2026-12-21 ~03:20 CST. Deadline: 2027-01-12 00:00 CST (2027-01-11 16:00
   (specialist for frost dates and crop dates; reads the page state itself). Verified live:
   the execution log shows `AGENT planting_advisor` after the front agent's hand-off.
   Screenshot: screenshot-assistant-two-agents.png
-- Node test suite: 11 tests, 11 pass (`node --test "tests/*.test.mjs"`)
+- Node test suite: 13 tests, 13 pass (includes the two-agent contract and the action bridge) (`node --test "tests/*.test.mjs"`)
+- Accessibility: axe-core 4.10 runs on the answered page with the developer trace open return **0 violations**
+  (tabbable + labelled chat log, named input, named agent/trace landmarks, table header labels).
 - Real model check: the assistant answers correctly through a TokenHub BYOK key
   (DeepSeek-V4.1-Flash); screenshot-assistant.png is that real answer.
 - Screenshots: screenshot-frost-dates.png, screenshot-plan.png, screenshot-assistant.png,
