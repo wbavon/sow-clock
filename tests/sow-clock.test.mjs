@@ -359,6 +359,11 @@ test("the action bridge shares only the public crop catalog, with every site all
   assert.deepEqual(shared.callerOrigins, ["*"]);
   const value = shared.execute({});
   assert.equal(value.catalog.length, 19);
-  assert.ok(!JSON.stringify(value).includes("analysis"));
-  assert.ok(!JSON.stringify(value).includes("plan"));
+  const keys = Object.keys(value).sort();
+  assert.deepEqual(keys, ["catalog", "today"]);
+  for (const crop of value.catalog) {
+    assert.ok(!Object.hasOwn(crop, "analysis"));
+    assert.ok(!Object.hasOwn(crop, "place"));
+    assert.ok(!Object.hasOwn(crop, "schedule"));
+  }
 });
