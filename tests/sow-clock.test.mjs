@@ -282,6 +282,25 @@ test("with a place and a crop the plan carries dates, and the todo list sees the
   assert.ok(!state.todo.some((t) => t.crop === "Tomato" && t.step === "Start indoors"));
 });
 
+test("the planting season rolls to next year when this year's last frost has passed", async () => {
+  resetPage();
+  await callTool("search_places", { query: "Beijing" });
+  await callTool("choose_place", { placeId: seedPlace.id });
+  await callTool("add_crop", { cropId: "tomato" });
+  // On 1 March the median last frost (Mar 20) is still ahead: this year's calendar.
+  assert.equal(App.page.seasonYear(), 2027);
+  const march = await readState(await registry());
+  assert.equal(march.seasonYear, 2027);
+  assert.equal(march.plan[0].schedule.find((s) => s.step === "Start indoors").from, "2027-01-23");
+  // On 21 December it is gone: the plan shows the next season instead.
+  App.fixedNow = "2027-12-21T10:00:00";
+  assert.equal(App.page.seasonYear(), 2028);
+  const december = await readState(await registry());
+  assert.equal(december.seasonYear, 2028);
+  assert.equal(december.plan[0].schedule.find((s) => s.step === "Start indoors").from, "2028-01-24");
+  App.fixedNow = "2027-03-01T10:00:00";
+});
+
 test("clear_plan is irreversible and the visitor's decline changes nothing", async () => {
   resetPage();
   await callTool("add_crop", { cropId: "carrot" });
