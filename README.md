@@ -31,6 +31,14 @@ default Otari router in the manifest).
 | `tests/` | Node tests (no key, no network) |
 | `_headers` | CORS and sandbox-worker headers for the static host |
 
+## Screenshots
+
+- [Frost dates](screenshot-frost-dates.png)
+- [Planting plan](screenshot-plan.png)
+- [Assistant with a real model answer](screenshot-assistant.png)
+- [Whole page](screenshot-full.png)
+- [Demo screencast (72 s, captions only, no narration)](media/sow-clock-demo.mp4)
+
 ## The network
 
 One front agent, `sow_clock_assistant`, with seven local site actions:
