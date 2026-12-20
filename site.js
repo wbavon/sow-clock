@@ -54,6 +54,7 @@ export class AssistantMount {
       booted.engine.onConsent = AssistantMount.consent;
       // The chat grows with the page, so the page scrolls to show new messages.
       ChatFollow.start(document.querySelector("#agent-app"));
+      AssistantMount.improveAccessibility();
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
@@ -298,6 +299,50 @@ export class AssistantMount {
   static finishDialog(dialog, resolve) {
     dialog.remove();
     resolve(dialog.returnValue === "confirm");
+  }
+
+  /**
+   * Small accessibility fixes to the runtime's chat markup, applied after boot and
+   * whenever a message is added: a keyboard-reachable, named scrollable log; an aria
+   * label on the message input; a heading for an empty table header cell (the model's
+   * markdown often leaves the first header blank); and a landmark name for the developer
+   * trace instead of a nested aside. The runtime files stay unchanged.
+   */
+  static improveAccessibility() {
+    const msgs = document.querySelector("#ns-msgs");
+    if (msgs) {
+      msgs.setAttribute("tabindex", "0");
+      msgs.setAttribute("role", "log");
+      msgs.setAttribute("aria-live", "polite");
+      msgs.setAttribute("aria-label", "Conversation with the Sow Clock assistant");
+    }
+    const input = document.querySelector("#ns-input");
+    if (input) input.setAttribute("aria-label", "Message the Sow Clock assistant");
+    const dev = document.querySelector(".ns-dev");
+    if (dev && dev.tagName === "ASIDE") {
+      dev.setAttribute("role", "region");
+      dev.setAttribute("aria-label", "Execution log and agent graph");
+    }
+    const fixTables = () => {
+      for (const table of document.querySelectorAll("#ns-msgs table")) {
+        const scroller = table.closest(".ns-table-scroll");
+        if (scroller && scroller.scrollWidth > scroller.clientWidth && !scroller.hasAttribute("tabindex")) {
+          scroller.setAttribute("tabindex", "0");
+          scroller.setAttribute("role", "group");
+          scroller.setAttribute("aria-label", "Scrollable table");
+        }
+        for (const th of table.querySelectorAll("th")) {
+          if (!th.textContent.trim() && !th.getAttribute("aria-label")) {
+            th.setAttribute("aria-label", "Column");
+          }
+        }
+      }
+    };
+    fixTables();
+    if (typeof MutationObserver !== "undefined" && msgs) {
+      const observer = new MutationObserver(fixTables);
+      observer.observe(msgs, { childList: true, subtree: true });
+    }
   }
 
   /**
