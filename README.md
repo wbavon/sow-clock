@@ -61,6 +61,17 @@ Other agent sites can read `get_crop_catalog` through the action bridge
 (`callerOrigins: ["*"]`, public data only). They cannot see a visitor's plan, place or
 weather.
 
+## Checks
+
+- `node --test "tests/*.test.mjs"` — 13 Node tests: the frost maths, the catalog, the
+  two-agent network contract, every site action, the clear-plan dialog and the action
+  bridge. No key and no network needed.
+- Official Stage 1 conformance check on the live URL: **PASS** (scripted model).
+- axe-core 4.10 accessibility audit on the page with an assistant answer and the developer
+  trace open: **0 violations** (tabbable, labelled chat log; labelled input; named agent
+  and trace landmarks; table header labels).
+- Mobile check at 390 x 844: no horizontal overflow.
+
 ## Run locally
 
 ```shell
