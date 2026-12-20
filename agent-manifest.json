@@ -1,0 +1,83 @@
+{
+  "brand": "Sow Clock Assistant",
+  "networks": [
+    {
+      "name": "sow_clock",
+      "front_man": "sow_clock_assistant",
+      "hocon": "./sow_clock.network.json",
+      "description": "Ask about your frost dates and planting calendar, and edit your Sow Clock plan.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Search for Beijing, China and use that place to work out my frost dates.",
+        "What is my last spring frost, and should I start tomatoes indoors this week?",
+        "Add tomato ''Sungold'' in the south bed to my plan.",
+        "Which of my crops need starting indoors in the next two weeks?",
+        "When should I direct-sow carrots here?",
+        "What was the weather like here last month?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Page-local actions only; no partner sites or MCP servers are called."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "sow_clock",
+    "front_man": "sow_clock_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2f5d3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sow_clock",
+        "front_man": "sow_clock_assistant",
+        "aliases": [
+          "sow_clock",
+          "sow_clock_assistant"
+        ],
+        "url": "sow_clock"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "get_crop_catalog",
+      "search_places",
+      "choose_place",
+      "add_crop",
+      "remove_crop",
+      "clear_plan"
+    ]
+  }
+}

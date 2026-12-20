@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "sow_clock",
+      "front_man": "sow_clock_assistant",
+      "aliases": [
+        "sow_clock",
+        "sow_clock_assistant"
+      ],
+      "url": "sow_clock"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

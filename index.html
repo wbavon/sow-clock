@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sow Clock reads ten years of daily minimum temperatures for a place, finds its last spring frost and turns that into a planting calendar for 19 common crops, with an assistant you can ask.">
+    <title>Sow Clock · Plant by your last frost</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#top">Sow <span>Clock</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#climate">Frost dates</a>
+        <a href="#calendar">My planting plan</a>
+        <a href="#method">How it works</a>
+        <a href="#assistant">Ask the assistant</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Planting calendar from real weather history</p>
+        <h1 id="welcome">Plant by your <em>last frost.</em></h1>
+        <p class="lede">Pick a place. Sow Clock reads ten years of daily minimum temperatures, finds when frost usually ends there, and turns that into dates for 19 common crops.</p>
+        <p class="demo-note">Free, private and compute-it-yourself: weather comes from the Open-Meteo archive, and your plan stays in this browser.</p>
+      </section>
+
+      <section class="finder" aria-labelledby="finder-heading">
+        <h2 id="finder-heading">Where are you planting?</h2>
+        <form id="place-form" autocomplete="off">
+          <label for="place-query">Town, city or postcode</label>
+          <div class="search-row">
+            <input id="place-query" name="query" type="search" placeholder="e.g. Beijing, China" maxlength="80" required>
+            <button type="submit" id="find-place">Find this place</button>
+          </div>
+        </form>
+        <ul id="place-results" class="place-results" aria-label="Found places"></ul>
+        <p id="place-status" class="status" role="status">Search for a place to begin. Nothing leaves your browser except the place name and coordinates sent to Open-Meteo.</p>
+        <noscript><p>Please enable JavaScript to search for a place and build a planting plan.</p></noscript>
+      </section>
+
+      <section id="climate" class="climate" aria-labelledby="climate-heading">
+        <h2 id="climate-heading">Frost dates</h2>
+        <p id="climate-empty" class="empty">No place chosen yet. Search above, or ask the assistant.</p>
+        <div id="climate-content" hidden>
+          <p id="place-label" class="place-label"></p>
+          <div class="stats">
+            <article class="stat">
+              <h3>Last spring frost</h3>
+              <p class="big" id="last-frost">–</p>
+              <p class="small" id="last-frost-range"></p>
+            </article>
+            <article class="stat">
+              <h3>First autumn frost</h3>
+              <p class="big" id="first-frost">–</p>
+              <p class="small" id="first-frost-range"></p>
+            </article>
+            <article class="stat">
+              <h3>Frost-free days</h3>
+              <p class="big" id="frost-free">–</p>
+              <p class="small" id="frost-free-range"></p>
+            </article>
+          </div>
+          <p id="climate-note" class="note"></p>
+          <details class="years">
+            <summary>Year by year</summary>
+            <div class="table-wrap">
+              <table>
+                <caption id="climate-caption"></caption>
+                <thead>
+                  <tr><th scope="col">Year</th><th scope="col">Last spring frost</th><th scope="col">First autumn frost</th></tr>
+                </thead>
+                <tbody id="year-table"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="calendar" class="calendar" aria-labelledby="calendar-heading">
+        <h2 id="calendar-heading">My planting plan</h2>
+        <p id="plan-empty" class="empty">Your plan is empty. Add a crop below and Sow Clock will lay out its dates, anchored on the median last frost for your place.</p>
+        <form id="add-crop-form">
+          <label for="crop-select">Crop</label>
+          <select id="crop-select" name="cropId" required></select>
+          <label for="crop-variety">Variety <span class="optional">(optional)</span></label>
+          <input id="crop-variety" name="variety" type="text" maxlength="60" placeholder="e.g. Sungold">
+          <label for="crop-bed">Bed or spot <span class="optional">(optional)</span></label>
+          <input id="crop-bed" name="bed" type="text" maxlength="60" placeholder="e.g. South bed">
+          <button type="submit" id="add-crop">Add to my plan</button>
+        </form>
+        <p id="plan-status" class="status" role="status"></p>
+        <ul id="plan-list" class="plan-list" aria-label="Crops in my planting plan"></ul>
+        <h3>Next two weeks</h3>
+        <p id="todo-empty" class="empty">Add crops and choose a place to see what to do now and soon.</p>
+        <ul id="todo-list" class="todo-list"></ul>
+        <p class="actions"><button type="button" id="clear-plan" class="quiet" hidden>Clear my plan</button></p>
+      </section>
+
+      <section id="method" class="method" aria-labelledby="method-heading">
+        <h2 id="method-heading">How the dates are worked out</h2>
+        <p>Sow Clock downloads the daily minimum temperature for the last ten complete calendar years from the <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo historical weather archive</a> (ERA5 reanalysis, for the coordinates you chose). For each year it records the last day at or below 0&nbsp;°C before midsummer — the last spring frost — and the first such day after midsummer — the first autumn frost.</p>
+        <p>The big dates are medians across those years. The ranges are the 10th and 90th percentiles: in about 4 years out of 5 the real date should fall inside them, but frost can still come later or earlier. A plan is a good guide, not a guarantee. In the southern hemisphere the seasons are reversed in the calculation.</p>
+        <p>Crop dates are anchored on the median last spring frost: seed-starting weeks before it, planting-out or direct-sowing weeks after it, and a first-harvest window after that, from common Northern-hemisphere guidance. Adjust for your variety, soil, shelter and slope.</p>
+        <p>Weather data is fetched by your browser straight from <a href="https://open-meteo.com/">Open-Meteo</a>. The assistant uses an LLM provider you choose in its settings; your plan stays in this browser.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Sow Clock assistant</h2>
+        <p>Ask which crops suit your frost dates, what to start this week, or for a crop's dates. It can search for a place and edit your plan too. It reads the page's own weather numbers and calendar; it does not guess.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Sow Clock · a small Open Agentic Web site · weather from Open-Meteo · crops from common growing guidance</footer>
+  </body>
+</html>
