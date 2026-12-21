@@ -1,6 +1,6 @@
 # Submission status — Sow Clock (Cognizant Open Agentic Web Challenge)
 
-_Updated 2026-12-21 ~03:20 CST. Deadline: 2027-01-12 00:00 CST (2027-01-11 16:00 UTC)._
+_Updated 2026-12-22 03:45 HKT._
 
 ## Done
 
@@ -26,6 +26,25 @@ _Updated 2026-12-21 ~03:20 CST. Deadline: 2027-01-12 00:00 CST (2027-01-11 16:00
 - Official list PR: https://github.com/cognizant-ai-labs/agentic-web/pull/304 (OPEN, MERGEABLE)
 - Devpost copy: devpost-submission.md
 - Video script to read aloud: devpost-video-script.md
+
+## Submitted
+
+**SUBMITTED 2026-12-22 03:35 HKT** — https://devpost.com/software/sow-clock-plant-by-your-last-frost
+
+Devpost project 1357827; the submissions list shows **SUBMITTED  — Sow Clock — Plant by your last frost**.
+Five steps done: overview (title + tagline), details (story, tags, demo URL
+https://wbavon.github.io/sow-clock/ , 3 screenshots with captions, YouTube video), additional info
+(public site URL, PR link, extra-tool description), finalization (terms accepted).
+
+- Video: https://youtu.be/2O_IPilqqMg — public, 72 s captioned screen recording (voice narration
+  was **not** added; the entrant can still replace it before the deadline).
+- The accepted YouTube upload is a re-encode of the same recording with an added silent AAC track
+  (media/sow-clock-demo.mp4 → yuv420p, ffmpeg), because YouTube Studio rejected the original file
+  (yuvj420p, no audio) with “something went wrong”.
+
+## Old blockers (resolved)
+
+Reading from 2026-12-21, kept for the record:
 
 ## Blocked — needs the human
 
